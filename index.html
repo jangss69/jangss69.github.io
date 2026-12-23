@@ -4,154 +4,278 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>장성수네 가족 홈</title>
-<meta name="description" content="함께 웃고, 서로 챙기는 우리 가족의 작은 거실">
-<meta name="theme-color" content="#DCE7DC">
+<meta name="description" content="고양이와 함께하는 따뜻한 우리 가족의 작은 거실">
+<meta name="theme-color" content="#FAF5EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1814" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Hahmlet:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /*
-  세이지 그린 거실 벽면(#DCE7DC)에 원목 액자를 건 우리 집 게시판.
-  나무 문패 헤더 · 구성원 액자 · 다가오는 기념일 · 포스트잇 안부 쪽지 · 가족 앨범이
+  햇살 드는 거실의 고양이 그림책 — 밀크티빛 아이보리 종이 위에
+  테라코타 포인트와 세이지 그린을 얹은 가족 홈페이지.
+  히어로 일러스트 · 부드러운 라운드 카드 · 고양이 발자국 장식이
   넓은 화면에서는 나란히, 휴대폰에서는 위에서 아래로 자연스럽게 이어집니다.
 */
 
 :root {
-  --wall: #DCE7DC;
-  --wall-deep: #CAD8CA;
-  --wood: #7B4F35;
-  --wood-dark: #5C3924;
-  --frame: #FAF7F0;
-  --frame-line: #C8BDA9;
-  --ink: #1E2820;
-  --ink-soft: #435246;
-  --accent: #B84A27;
-  --accent-ink: #FFFFFF;
-  --note-yellow: #FFF1B8;
-  --note-peach: #FFE0D1;
-  --note-mint: #E2F2E6;
-  --note-ink: #2C2418;
-  --danger: #B02E26;
-  --shadow: 0 3px 10px rgba(30, 40, 32, 0.12);
-  --shadow-lg: 0 8px 24px rgba(30, 40, 32, 0.18);
-  --radius: 14px;
+  --bg: #FAF5EE;
+  --bg-2: #F3E9DA;
+  --card: #FFFDF9;
+  --card-2: #FBF5EB;
+  --line: #EADCC9;
+  --line-strong: #D6C0A6;
+  --ink: #2E241E;
+  --ink-soft: #68574A;
+  --accent: #C86D4A;
+  --accent-strong: #AD522C;
+  --accent-fill: #B0562F;
+  --accent-fill-hover: #9C4A26;
+  --accent-ink: #FFF9F4;
+  --sage: #5F7A61;
+  --sage-deep: #4A634D;
+  --sage-soft: #E7EFE3;
+  --danger: #A8372B;
+  --note-yellow: #FFF0BF;
+  --note-peach: #FFE0CF;
+  --note-mint: #E3F0DF;
+  --note-ink: #33261A;
+  --shadow: 0 6px 20px rgba(94, 62, 36, 0.08), 0 1px 3px rgba(94, 62, 36, 0.06);
+  --shadow-lg: 0 18px 44px rgba(94, 62, 36, 0.15), 0 2px 8px rgba(94, 62, 36, 0.07);
+  --radius: 22px;
+  --font-head: "Hahmlet", "Pretendard", Georgia, serif;
+  --font-hand: "Gaegu", "Pretendard", cursive;
+  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --paw-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='%23C86D4A' fill-opacity='0.07'%3E%3Cellipse cx='40' cy='52' rx='11' ry='9'/%3E%3Cellipse cx='25' cy='38' rx='4.4' ry='5.6'/%3E%3Cellipse cx='36' cy='30' rx='4.4' ry='5.8'/%3E%3Cellipse cx='48' cy='31' rx='4.4' ry='5.8'/%3E%3Cellipse cx='57' cy='41' rx='4.4' ry='5.6'/%3E%3C/g%3E%3Cg fill='%235F7A61' fill-opacity='0.06' transform='rotate(18 135 130)'%3E%3Cellipse cx='135' cy='136' rx='8' ry='6.5'/%3E%3Cellipse cx='124' cy='126' rx='3.2' ry='4.2'/%3E%3Cellipse cx='132' cy='120' rx='3.2' ry='4.2'/%3E%3Cellipse cx='141' cy='121' rx='3.2' ry='4.2'/%3E%3Cellipse cx='148' cy='128' rx='3.2' ry='4.2'/%3E%3C/g%3E%3C/svg%3E");
+  --paw-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='15.6' rx='5.4' ry='4.3'/%3E%3Cellipse cx='5.6' cy='10.7' rx='2.1' ry='2.7' transform='rotate(-20 5.6 10.7)'/%3E%3Cellipse cx='9.4' cy='6.4' rx='2.1' ry='2.8' transform='rotate(-6 9.4 6.4)'/%3E%3Cellipse cx='14.6' cy='6.4' rx='2.1' ry='2.8' transform='rotate(6 14.6 6.4)'/%3E%3Cellipse cx='18.4' cy='10.7' rx='2.1' ry='2.7' transform='rotate(20 18.4 10.7)'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --wall: #18231C;
-    --wall-deep: #111A14;
-    --wood: #A37252;
-    --wood-dark: #6D4730;
-    --frame: #243128;
-    --frame-line: #3B4E40;
-    --ink: #F2EFE8;
-    --ink-soft: #C2CCC3;
-    --accent: #E27A54;
-    --accent-ink: #18130E;
-    --note-yellow: #4A4223;
-    --note-peach: #4D3127;
-    --note-mint: #243B2C;
-    --note-ink: #F7F1E3;
-    --danger: #F0736B;
-    --shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
-    --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --bg: #1D1814;
+    --bg-2: #241D18;
+    --card: #2B231D;
+    --card-2: #342B23;
+    --line: #45382E;
+    --line-strong: #5E4C3E;
+    --ink: #F5EDE1;
+    --ink-soft: #C8B7A6;
+    --accent: #E08A63;
+    --accent-strong: #EFA07A;
+    --accent-fill: #E08A63;
+    --accent-fill-hover: #ED9C78;
+    --accent-ink: #26160E;
+    --sage: #9BB49B;
+    --sage-deep: #B4CAB1;
+    --sage-soft: #2C3A2D;
+    --danger: #F08A7D;
+    --note-yellow: #4A3F25;
+    --note-peach: #4D3228;
+    --note-mint: #27382B;
+    --note-ink: #F8EFE1;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+    --paw-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='%23E7B08C' fill-opacity='0.06'%3E%3Cellipse cx='40' cy='52' rx='11' ry='9'/%3E%3Cellipse cx='25' cy='38' rx='4.4' ry='5.6'/%3E%3Cellipse cx='36' cy='30' rx='4.4' ry='5.8'/%3E%3Cellipse cx='48' cy='31' rx='4.4' ry='5.8'/%3E%3Cellipse cx='57' cy='41' rx='4.4' ry='5.6'/%3E%3C/g%3E%3Cg fill='%239DB39B' fill-opacity='0.05' transform='rotate(18 135 130)'%3E%3Cellipse cx='135' cy='136' rx='8' ry='6.5'/%3E%3Cellipse cx='124' cy='126' rx='3.2' ry='4.2'/%3E%3Cellipse cx='132' cy='120' rx='3.2' ry='4.2'/%3E%3Cellipse cx='141' cy='121' rx='3.2' ry='4.2'/%3E%3Cellipse cx='148' cy='128' rx='3.2' ry='4.2'/%3E%3C/g%3E%3C/svg%3E");
   }
 }
 
 * { box-sizing: border-box; }
+
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--wall);
+  background: var(--bg);
   color: var(--ink);
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-body);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
+  position: relative;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 12% 0%, rgba(255, 250, 232, 0.35), transparent 45%),
-    linear-gradient(180deg, var(--wall) 0%, var(--wall-deep) 100%);
+    radial-gradient(1100px 560px at 12% -8%, rgba(255, 205, 160, 0.38), transparent 62%),
+    radial-gradient(900px 520px at 102% 4%, rgba(173, 199, 172, 0.34), transparent 58%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  background-attachment: fixed;
   padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background:
+      radial-gradient(1000px 520px at 12% -8%, rgba(224, 138, 99, 0.14), transparent 62%),
+      radial-gradient(900px 520px at 102% 4%, rgba(155, 180, 155, 0.10), transparent 58%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--paw-pattern);
+  background-size: 190px 190px;
 }
 
 .wrap {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 16px 16px 24px;
+  padding: 16px 14px 24px;
 }
 
 @media (min-width: 760px) {
   .wrap { padding: 28px 28px 36px; }
 }
 
-/* 나무 문패 헤더 */
-.signboard {
+:focus-visible {
+  outline: 2.5px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+/* ---------- 히어로 (고양이 일러스트 + 문패) ---------- */
+.hero-card {
   position: relative;
-  background: var(--frame);
-  border: 3px solid var(--wood);
-  border-radius: 18px;
-  padding: 20px 18px 18px;
-  box-shadow: var(--shadow);
-  text-align: center;
-  margin-bottom: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 10px;
 }
 
-.signboard-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+.hero-media {
+  position: relative;
+  line-height: 0;
 }
 
-.home-img {
-  width: 68px;
-  height: 68px;
+.hero-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 514;
+  object-fit: cover;
+  object-position: 50% 50%;
   display: block;
+}
+
+@media (max-width: 640px) {
+  .hero-img {
+    aspect-ratio: 16 / 10;
+    object-position: 36% 50%;
+  }
+}
+
+.hero-chip {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 250, 243, 0.9);
+  color: #3A2B21;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 10px rgba(60, 40, 20, 0.14);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.hero-chip .paw-icon {
+  width: 15px;
+  height: 15px;
+  color: #B0562F;
+}
+
+.hero-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 26px 24px;
+}
+
+@media (max-width: 640px) {
+  .hero-body {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 16px 18px;
+    gap: 12px;
+  }
+  .hero-edit { align-self: flex-start; }
+}
+
+.hero-copy { min-width: 0; }
+
+.hero-kicker {
+  margin: 0 0 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent-strong);
+  text-transform: uppercase;
 }
 
 .family-title {
   margin: 0;
-  font-family: "Jua", "Pretendard", sans-serif;
-  font-size: clamp(28px, 6vw, 40px);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-head);
+  font-size: clamp(30px, 6vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  line-height: 1.15;
+  line-height: 1.18;
+  word-break: keep-all;
 }
 
 .family-motto {
-  margin: 0;
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: clamp(20px, 4.2vw, 25px);
+  margin: 6px 0 0;
+  font-family: var(--font-hand);
+  font-size: clamp(20px, 4.2vw, 26px);
   color: var(--ink-soft);
   line-height: 1.3;
+  word-break: keep-all;
 }
 
-.signboard-actions {
-  margin-top: 14px;
+/* 발자국 길 안내선 */
+.paw-trail {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 16px;
+  margin: 6px 0 14px;
+  color: var(--accent);
+  opacity: 0.55;
 }
 
-/* 버튼 & 입력 공통 */
+.paw-trail .paw-icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.paw-trail .paw-icon:nth-child(odd) { transform: rotate(-18deg); }
+.paw-trail .paw-icon:nth-child(even) { transform: rotate(16deg) translateY(-3px); }
+.paw-trail .paw-icon:nth-child(3) { width: 21px; height: 21px; opacity: 0.9; }
+
+/* ---------- 버튼 & 입력 공통 ---------- */
 button, .btn, .link-btn {
-  font-family: "Pretendard", sans-serif;
+  font-family: var(--font-body);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 12px;
-  border: 1.5px solid var(--frame-line);
-  background: var(--frame);
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--card);
   color: var(--ink);
   cursor: pointer;
   display: inline-flex;
@@ -159,8 +283,13 @@ button, .btn, .link-btn {
   justify-content: center;
   gap: 6px;
   text-decoration: none;
-  transition: transform 0.1s ease, opacity 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.15s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+button:hover, .btn:hover, .link-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(94, 62, 36, 0.14);
 }
 
 button:active, .btn:active, .link-btn:active {
@@ -168,31 +297,40 @@ button:active, .btn:active, .link-btn:active {
 }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: var(--accent-ink);
+  box-shadow: 0 4px 12px rgba(176, 86, 47, 0.26);
+}
+.btn-primary:hover {
+  background: var(--accent-fill-hover);
+  border-color: var(--accent-fill-hover);
+  box-shadow: 0 7px 18px rgba(176, 86, 47, 0.3);
 }
 
 .btn-ghost {
   background: transparent;
-  border-color: var(--frame-line);
+  border-color: var(--line-strong);
+  color: var(--ink);
 }
+.btn-ghost:hover { background: var(--card-2); }
 
 .btn-danger {
   color: var(--danger);
   border-color: var(--danger);
   background: transparent;
 }
+.btn-danger:hover { background: rgba(168, 55, 43, 0.08); }
 
 .btn-sm {
   min-height: 44px;
   padding: 0 12px;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .glyph {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
   flex: none;
   fill: none;
   stroke: currentColor;
@@ -201,13 +339,29 @@ button:active, .btn:active, .link-btn:active {
   stroke-linejoin: round;
 }
 
-/* 섹션 내비게이션 */
+.paw-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ---------- 섹션 내비게이션 ---------- */
 .wall-tabs {
+  position: sticky;
+  top: 8px;
+  z-index: 30;
   display: flex;
-  gap: 8px;
+  gap: 4px;
   overflow-x: auto;
-  padding: 2px 2px 10px;
-  margin-bottom: 10px;
+  padding: 6px;
+  margin-bottom: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
   scrollbar-width: none;
   min-width: 0;
 }
@@ -216,44 +370,60 @@ button:active, .btn:active, .link-btn:active {
 .wall-tab {
   flex: 0 0 auto;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 15px;
   border-radius: 999px;
-  border: 1.5px solid var(--frame-line);
-  background: var(--frame);
+  border: 1.5px solid transparent;
+  background: transparent;
   color: var(--ink-soft);
-  font-weight: 600;
-  font-size: 15px;
+  font-weight: 700;
+  font-size: 14.5px;
   white-space: nowrap;
+  box-shadow: none;
+}
+.wall-tab:hover {
+  background: var(--card-2);
+  color: var(--ink);
+  box-shadow: none;
+  transform: none;
 }
 
 .wall-tab.active {
-  background: var(--wood);
-  border-color: var(--wood);
-  color: #FFFFFF;
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--accent-ink);
+  box-shadow: 0 4px 12px rgba(176, 86, 47, 0.28);
+}
+.wall-tab.active:hover {
+  background: var(--accent-fill-hover);
+  color: var(--accent-ink);
 }
 
-/* 레이아웃 그리드 */
+/* ---------- 레이아웃 그리드 ---------- */
 .board-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 18px;
   min-width: 0;
 }
 
 @media (min-width: 820px) {
   .board-grid.two-col {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.12fr 0.88fr;
     align-items: start;
   }
 }
 
 .panel {
-  background: var(--frame);
-  border: 1.5px solid var(--frame-line);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 18px 16px;
+  padding: 20px 16px 18px;
   box-shadow: var(--shadow);
   min-width: 0;
+}
+
+@media (min-width: 760px) {
+  .panel { padding: 24px 24px 22px; }
 }
 
 .panel-head {
@@ -266,97 +436,161 @@ button:active, .btn:active, .link-btn:active {
 
 .panel-title {
   margin: 0;
-  font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 22px;
-  font-weight: 400;
+  font-family: var(--font-head);
+  font-size: clamp(20px, 3.4vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--ink);
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+  line-height: 1.25;
 }
 
-/* 다음 기념일 배너 */
+.panel-title .glyph,
+.panel-title > .paw-icon {
+  color: var(--accent-strong);
+  width: 22px;
+  height: 22px;
+}
+
+.title-sub {
+  font-family: var(--font-hand);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+}
+
+/* ---------- 다음 기념일 배너 ---------- */
 .next-banner {
-  background: var(--wood);
-  color: #FAF7F0;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #9C4827 0%, #B25733 100%);
+  color: #FFFBF6;
   border-radius: var(--radius);
   padding: 16px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   box-shadow: var(--shadow);
 }
 
-.next-banner-main { min-width: 0; }
+.next-banner::after {
+  content: "";
+  position: absolute;
+  right: -14px;
+  bottom: -18px;
+  width: 92px;
+  height: 92px;
+  background: currentColor;
+  opacity: 0.1;
+  -webkit-mask: var(--paw-mask) center / contain no-repeat;
+  mask: var(--paw-mask) center / contain no-repeat;
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+
+.next-banner-main { min-width: 0; position: relative; z-index: 1; }
 .next-banner-label {
   font-size: 13px;
-  opacity: 0.9;
+  font-weight: 600;
+  opacity: 1;
 }
 .next-banner-title {
-  font-family: "Jua", "Pretendard", sans-serif;
+  font-family: var(--font-head);
   font-size: 22px;
+  font-weight: 700;
   margin: 2px 0 0;
   word-break: keep-all;
 }
 .next-banner-dday {
-  font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 28px;
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 27px;
   white-space: nowrap;
   flex: none;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.18);
   padding: 6px 14px;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
-/* 구성원 액자 */
+/* ---------- 구성원 카드 ---------- */
 .member-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 14px;
 }
 
 .member-card {
   position: relative;
-  background: var(--wall);
-  border: 2px solid var(--wood);
-  border-radius: 14px;
-  padding: 14px 12px 12px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 14px 10px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
 
 .member-avatar {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: linear-gradient(135deg, #E39A76, #C0653F);
+  color: #FFF9F4;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Jua", "Pretendard", sans-serif;
+  font-family: var(--font-head);
   font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(176, 86, 47, 0.25);
 }
 
+.member-avatar.is-cat {
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  border: 2px solid var(--sage);
+  box-shadow: none;
+}
+.member-avatar.is-cat .paw-icon { width: 27px; height: 27px; }
+
 .member-role {
-  font-size: 13px;
-  color: var(--ink-soft);
-  font-weight: 600;
+  align-self: flex-start;
+  font-size: 12px;
+  color: var(--sage-deep);
+  background: var(--sage-soft);
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
 }
 
 .member-name {
-  font-family: "Jua", "Pretendard", sans-serif;
+  font-family: var(--font-head);
   font-size: 20px;
+  font-weight: 700;
   color: var(--ink);
   margin: 0;
+  line-height: 1.25;
+  word-break: keep-all;
 }
 
 .member-meta {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--ink-soft);
   word-break: keep-all;
 }
@@ -376,7 +610,23 @@ button:active, .btn:active, .link-btn:active {
   padding-top: 6px;
 }
 
-/* 기념일 리스트 */
+.cat-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.cat-tip .paw-icon { width: 17px; height: 17px; }
+
+/* ---------- 기념일 리스트 ---------- */
 .event-list {
   display: flex;
   flex-direction: column;
@@ -389,10 +639,12 @@ button:active, .btn:active, .link-btn:active {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
-  border: 1.5px solid var(--frame-line);
-  border-radius: 12px;
-  background: var(--wall);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card-2);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
+.event-row:hover { border-color: var(--line-strong); }
 
 .event-info { min-width: 0; flex: 1; }
 .event-title {
@@ -402,34 +654,228 @@ button:active, .btn:active, .link-btn:active {
   word-break: keep-all;
 }
 .event-date {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--ink-soft);
   margin-top: 2px;
 }
 .event-dday {
-  font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 18px;
-  color: var(--accent);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--accent-strong);
   white-space: nowrap;
   flex: none;
 }
 
-/* 포스트잇 방명록 / 안부 쪽지 */
+/* ---------- History 타임라인 ---------- */
+.history-panel { position: relative; }
+
+.timeline {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 112px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--line-strong), var(--sage), var(--accent), var(--line-strong));
+  opacity: 0.75;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 92px 40px minmax(0, 1fr);
+  padding: 0 0 22px;
+  position: relative;
+}
+.timeline-item:last-child { padding-bottom: 4px; }
+
+.timeline-date {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+  padding: 9px 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.timeline-year {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--accent-strong);
+  letter-spacing: -0.01em;
+}
+.timeline-md {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.timeline-mark {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 7px;
+  z-index: 1;
+}
+.timeline-mark .paw-icon {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  color: var(--accent-strong);
+  box-shadow: 0 2px 8px rgba(94, 62, 36, 0.14);
+}
+
+.timeline-card {
+  grid-column: 3;
+  grid-row: 1;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px 10px;
+  min-width: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.timeline-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+
+.timeline-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.timeline-memo {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  word-break: keep-all;
+  white-space: pre-wrap;
+}
+
+.timeline-figure {
+  margin: 12px 0 2px;
+  max-width: 520px;
+}
+.timeline-figure img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  border: 1px solid var(--line);
+}
+
+.timeline-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.timeline-actions { margin-top: 0; padding-top: 0; }
+
+@media (max-width: 640px) {
+  .timeline::before { left: 19px; top: 10px; bottom: 10px; }
+  .timeline-item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding-bottom: 18px;
+  }
+  .timeline-date {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    text-align: left;
+    padding: 0 0 6px 2px;
+  }
+  .timeline-year { font-size: 17px; }
+  .timeline-md { margin-top: 0; }
+  .timeline-mark {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-top: 0;
+  }
+  .timeline-mark .paw-icon { width: 34px; height: 34px; }
+  .timeline-card {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 14px 14px 8px;
+  }
+  .timeline-title { font-size: 17.5px; }
+}
+
+.history-preview-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 포스트잇 안부 쪽지 ---------- */
 .note-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
 .sticky-note {
-  border-radius: 10px;
-  padding: 14px 14px 10px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 15px 14px 10px;
   color: var(--note-ink);
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sticky-note:nth-child(3n+1) { transform: rotate(-0.7deg); }
+.sticky-note:nth-child(3n+2) { transform: rotate(0.5deg); }
+.sticky-note:nth-child(3n) { transform: rotate(-0.3deg); }
+.sticky-note:hover {
+  transform: rotate(0deg) translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.sticky-note::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  width: 40px;
+  height: 40px;
+  background: currentColor;
+  opacity: 0.07;
+  -webkit-mask: var(--paw-mask) center / contain no-repeat;
+  mask: var(--paw-mask) center / contain no-repeat;
+  transform: rotate(-14deg);
+  pointer-events: none;
 }
 
 .sticky-yellow { background: var(--note-yellow); }
@@ -437,11 +883,13 @@ button:active, .btn:active, .link-btn:active {
 .sticky-mint { background: var(--note-mint); }
 
 .note-text {
-  font-family: "Gaegu", "Pretendard", sans-serif;
+  font-family: var(--font-hand);
   font-size: 21px;
-  line-height: 1.3;
+  line-height: 1.32;
   white-space: pre-wrap;
   word-break: break-word;
+  position: relative;
+  z-index: 1;
 }
 
 .note-foot {
@@ -450,8 +898,11 @@ button:active, .btn:active, .link-btn:active {
   justify-content: space-between;
   gap: 8px;
   font-size: 13px;
-  opacity: 0.85;
+  font-weight: 600;
+  opacity: 0.82;
   margin-top: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .note-del {
@@ -461,10 +912,12 @@ button:active, .btn:active, .link-btn:active {
   background: transparent;
   border: none;
   color: var(--note-ink);
-  opacity: 0.7;
+  opacity: 0.72;
+  box-shadow: none;
 }
+.note-del:hover { background: rgba(0, 0, 0, 0.05); box-shadow: none; }
 
-/* 가족 공지 */
+/* ---------- 가족 공지 ---------- */
 .notice-list {
   display: flex;
   flex-direction: column;
@@ -475,10 +928,10 @@ button:active, .btn:active, .link-btn:active {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1.5px solid var(--frame-line);
-  background: var(--wall);
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
 }
 
 .notice-row.done .notice-text {
@@ -491,49 +944,58 @@ button:active, .btn:active, .link-btn:active {
   height: 28px;
   min-width: 44px;
   min-height: 44px;
-  border-radius: 10px;
+  border-radius: 50%;
   border: none;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-strong);
   padding: 0;
+  box-shadow: none;
 }
+.notice-check:hover { box-shadow: none; background: transparent; transform: none; }
 
 .notice-text {
   flex: 1;
-  font-size: 16px;
+  font-size: 15.5px;
   color: var(--ink);
   word-break: keep-all;
 }
 
-/* 앨범 */
+/* ---------- 앨범 ---------- */
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
 .polaroid {
-  background: var(--frame);
-  border: 1.5px solid var(--frame-line);
-  border-radius: 10px;
-  padding: 8px 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px 8px 14px 14px;
+  padding: 9px 9px 12px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.polaroid:nth-child(odd) { transform: rotate(-0.6deg); }
+.polaroid:nth-child(even) { transform: rotate(0.5deg); }
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: var(--shadow-lg);
 }
 
 .polaroid img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 5px;
   display: block;
 }
 
 .polaroid-cap {
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: 18px;
+  font-family: var(--font-hand);
+  font-size: 19px;
   color: var(--ink);
   text-align: center;
   word-break: break-word;
@@ -545,24 +1007,24 @@ button:active, .btn:active, .link-btn:active {
   text-align: center;
 }
 
-/* 폼 */
+/* ---------- 폼 ---------- */
 .form-sheet {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 14px;
-  border: 1.5px solid var(--wood);
-  border-radius: 12px;
-  background: var(--wall);
-  margin-bottom: 14px;
+  padding: 15px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--card-2);
+  margin-bottom: 16px;
 }
 
 .form-sheet label {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   color: var(--ink-soft);
 }
 
@@ -574,22 +1036,21 @@ select {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
-  border-radius: 10px;
-  border: 1.5px solid var(--frame-line);
-  background: var(--frame);
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
   color: var(--ink);
-  font-family: "Pretendard", sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
 }
-
-input[type="file"] {
-  padding: 8px;
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 109, 74, 0.18);
 }
 
-textarea {
-  min-height: 82px;
-  resize: vertical;
-}
+input[type="file"] { padding: 8px; }
+textarea { min-height: 82px; resize: vertical; }
 
 .form-row {
   display: grid;
@@ -597,7 +1058,7 @@ textarea {
   gap: 10px;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .form-row { grid-template-columns: 1fr; }
 }
 
@@ -608,7 +1069,7 @@ textarea {
   margin-top: 4px;
 }
 
-/* 안내 문구 */
+/* ---------- 안내 문구 ---------- */
 .hint {
   font-size: 14px;
   color: var(--ink-soft);
@@ -619,31 +1080,35 @@ textarea {
 .starter-badge {
   display: inline-block;
   font-size: 12px;
+  font-weight: 600;
   color: var(--ink-soft);
-  background: var(--wall-deep);
-  padding: 2px 8px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 2px 9px;
   border-radius: 999px;
 }
 
-/* 모달(인라인 확인) */
+/* ---------- 모달(인라인 확인) ---------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 22, 17, 0.55);
+  background: rgba(35, 25, 18, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
   z-index: 50;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 
 .modal-box {
   width: 100%;
   max-width: 340px;
-  background: var(--frame);
-  border: 2px solid var(--wood);
-  border-radius: 16px;
-  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  padding: 22px 20px 20px;
   box-shadow: var(--shadow-lg);
   text-align: center;
 }
@@ -665,10 +1130,10 @@ textarea {
 
 .photo-preview {
   max-width: 100%;
-  max-height: 220px;
+  max-height: 200px;
   object-fit: contain;
-  border-radius: 10px;
-  border: 1px solid var(--frame-line);
+  border-radius: 12px;
+  border: 1px solid var(--line);
 }
 
 .hidden { display: none !important; }
@@ -678,24 +1143,57 @@ textarea {
   padding: 22px 12px;
   color: var(--ink-soft);
   font-size: 15px;
+  word-break: keep-all;
+}
+.empty-state p { margin: 0; }
+.empty-cat {
+  width: 190px;
+  max-width: 62%;
+  height: auto;
+  border-radius: 18px;
+  display: block;
+  margin: 0 auto 12px;
+  transform: rotate(-2deg);
+  box-shadow: var(--shadow);
 }
 
 .footer-note {
-  margin-top: 20px;
+  margin-top: 24px;
   text-align: center;
   font-size: 14px;
   color: var(--ink-soft);
   word-break: keep-all;
 }
 
+.footer-paws {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 10px;
+  color: var(--accent);
+  opacity: 0.45;
+}
+.footer-paws .paw-icon { width: 15px; height: 15px; }
+.footer-paws .paw-icon:nth-child(even) { transform: rotate(16deg) translateY(-2px); }
+.footer-paws .paw-icon:nth-child(odd) { transform: rotate(-16deg); }
+
 .mode-badge {
   display: inline-block;
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 12px;
+  font-weight: 600;
   color: var(--ink-soft);
-  background: var(--wall-deep);
-  padding: 2px 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 3px 10px;
   border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 </style>
 </head>
@@ -744,33 +1242,47 @@ textarea {
     <symbol id="glyph-x" viewBox="0 0 24 24">
       <path d="M6 6l12 12M18 6L6 18"/>
     </symbol>
+    <symbol id="glyph-paw" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="15.6" rx="5.4" ry="4.3"/>
+      <ellipse cx="5.6" cy="10.7" rx="2.1" ry="2.7" transform="rotate(-20 5.6 10.7)"/>
+      <ellipse cx="9.4" cy="6.4" rx="2.1" ry="2.8" transform="rotate(-6 9.4 6.4)"/>
+      <ellipse cx="14.6" cy="6.4" rx="2.1" ry="2.8" transform="rotate(6 14.6 6.4)"/>
+      <ellipse cx="18.4" cy="10.7" rx="2.1" ry="2.7" transform="rotate(20 18.4 10.7)"/>
+    </symbol>
   </defs>
 </svg>
 
 <div class="wrap">
-  <header class="signboard">
-    <div class="signboard-head">
-      <!-- 우리 집 그림 (인라인 SVG) -->
-      <svg class="home-img" viewBox="0 0 64 64" role="img" aria-label="우리 집">
-        <path d="M5 31 L32 8 L59 31" fill="none" stroke="#7B4F35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M12 29 V54 H52 V29" fill="#FAF7F0" stroke="#7B4F35" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="43" y="10" width="6" height="12" rx="1" fill="#7B4F35"/>
-        <path d="M32 24.5 c-1.8-2.6 -5.6-1.6 -5.6 1.4 c0 2.4 3.4 4.3 5.6 5.9 c2.2-1.6 5.6-3.5 5.6-5.9 c0-3 -3.8-4 -5.6-1.4z" fill="#B84A27"/>
-        <path d="M27 54 V42 a5 5 0 0 1 10 0 V54" fill="#B84A27" stroke="#7B4F35" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="35" cy="48" r="1.2" fill="#FAF7F0"/>
-        <rect x="15" y="34" width="8" height="8" rx="1" fill="#DCE7DC" stroke="#7B4F35" stroke-width="2"/>
-        <path d="M19 34v8M15 38h8" stroke="#7B4F35" stroke-width="1.5"/>
-      </svg>
-      <h1 class="family-title" id="siteTitle">장성수네 가족 홈</h1>
-      <p class="family-motto" id="siteMotto">함께 웃고, 서로 챙기는 따뜻한 우리 집</p>
+  <!-- 히어로: 고양이 그림책 표지 -->
+  <header class="hero-card">
+    <div class="hero-media">
+      <img class="hero-img" src="./assets/hero-cat.webp" width="1200" height="514"
+           alt="햇살 드는 거실 창가 소파에 편안히 앉아 있는 고양이 수채화 일러스트" fetchpriority="high">
+      <span class="hero-chip">
+        <svg class="paw-icon" aria-hidden="true"><use href="#glyph-paw"></use></svg>
+        고양이와 함께하는 우리 집
+      </span>
     </div>
-    <div class="signboard-actions">
-      <button type="button" class="btn-ghost" id="btnEditSite">
+    <div class="hero-body">
+      <div class="hero-copy">
+        <p class="hero-kicker">Our Family Living Room</p>
+        <h1 class="family-title" id="siteTitle">장성수네 가족 홈</h1>
+        <p class="family-motto" id="siteMotto">함께 웃고, 서로 챙기는 따뜻한 우리 집</p>
+      </div>
+      <button type="button" class="btn-ghost hero-edit" id="btnEditSite">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
         문패 고치기
       </button>
     </div>
   </header>
+
+  <div class="paw-trail" aria-hidden="true">
+    <svg class="paw-icon"><use href="#glyph-paw"></use></svg>
+    <svg class="paw-icon"><use href="#glyph-paw"></use></svg>
+    <svg class="paw-icon"><use href="#glyph-paw"></use></svg>
+    <svg class="paw-icon"><use href="#glyph-paw"></use></svg>
+    <svg class="paw-icon"><use href="#glyph-paw"></use></svg>
+  </div>
 
   <form id="siteForm" class="form-sheet hidden">
     <label>홈페이지 제목
@@ -787,8 +1299,9 @@ textarea {
 
   <nav class="wall-tabs" aria-label="게시판 구역">
     <button type="button" class="wall-tab active" data-tab="all">전체 보기</button>
-    <button type="button" class="wall-tab" data-tab="members">가족 소개</button>
+    <button type="button" class="wall-tab" data-tab="members">우리 가족</button>
     <button type="button" class="wall-tab" data-tab="events">기념일</button>
+    <button type="button" class="wall-tab" data-tab="history">History</button>
     <button type="button" class="wall-tab" data-tab="notes">안부·공지</button>
     <button type="button" class="wall-tab" data-tab="photos">가족 앨범</button>
   </nav>
@@ -802,12 +1315,13 @@ textarea {
   </div>
 
   <main id="sectionWrap" class="board-grid">
-    <!-- 가족 소개 -->
+    <!-- 우리 가족 -->
     <section class="panel" data-section="members">
       <div class="panel-head">
         <h2 class="panel-title">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-user"></use></svg>
           우리 가족
+          <span class="title-sub">사람도, 고양이도 한 가족</span>
         </h2>
         <button type="button" class="btn-sm btn-primary" id="btnAddMember">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
@@ -818,24 +1332,70 @@ textarea {
         <input type="hidden" id="memberEditId">
         <div class="form-row">
           <label>이름
-            <input type="text" id="memberName" maxlength="20" required placeholder="예: 장성수">
+            <input type="text" id="memberName" maxlength="20" required placeholder="예: 장성수, 보리">
           </label>
           <label>역할
-            <input type="text" id="memberRole" maxlength="20" placeholder="예: 아빠, 엄마, 큰딸">
+            <input type="text" id="memberRole" maxlength="20" placeholder="예: 아빠, 큰딸, 우리 집 고양이">
           </label>
         </div>
         <label>생일
           <input type="date" id="memberBirthday">
         </label>
         <label>한마디 / 좋아하는 것
-          <input type="text" id="memberBio" maxlength="60" placeholder="예: 가족과 함께하는 여행">
+          <input type="text" id="memberBio" maxlength="60" placeholder="예: 가족과 함께하는 여행, 창가 햇살">
         </label>
         <div class="form-actions">
           <button type="button" id="btnCancelMember">취소</button>
           <button type="submit" class="btn-primary">저장</button>
         </div>
       </form>
+      <p class="cat-tip">
+        <svg class="paw-icon" aria-hidden="true"><use href="#glyph-paw"></use></svg>
+        우리 집 고양이도 가족이에요! 역할에 “우리 집 고양이”라고 적으면 발자국 아이콘으로 보여요.
+      </p>
       <div id="memberList" class="member-grid"></div>
+    </section>
+
+    <!-- History: 우리 가족 발자취 -->
+    <section class="panel history-panel" data-section="history">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <svg class="paw-icon" aria-hidden="true"><use href="#glyph-paw"></use></svg>
+          History
+          <span class="title-sub">우리 가족 발자취</span>
+        </h2>
+        <button type="button" class="btn-sm btn-primary" id="btnAddHistory">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          기록 추가
+        </button>
+      </div>
+      <p class="hint">함께한 날들을 한 줄씩 남겨요. 사진은 한 장 곁들일 수 있어요.</p>
+      <form id="historyForm" class="form-sheet hidden">
+        <input type="hidden" id="historyEditId">
+        <div class="form-row">
+          <label>날짜
+            <input type="date" id="historyDate" required>
+          </label>
+          <label>제목
+            <input type="text" id="historyTitle" maxlength="40" required placeholder="예: 우리 집 냥이와 만난 날">
+          </label>
+        </div>
+        <label>추억 메모
+          <textarea id="historyMemo" maxlength="240" placeholder="그날의 기분을 한두 줄 적어 주세요"></textarea>
+        </label>
+        <label>사진 (선택 · 1장)
+          <input type="file" id="historyFile" accept="image/*">
+        </label>
+        <div id="historyPhotoPreviewWrap" class="history-preview-wrap hidden">
+          <img id="historyPhotoPreview" class="photo-preview" alt="선택한 사진 미리보기">
+          <button type="button" id="btnRemoveHistoryPhoto" class="btn-sm btn-ghost">사진 빼기</button>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btnCancelHistory">취소</button>
+          <button type="submit" class="btn-primary">기록 남기기</button>
+        </div>
+      </form>
+      <div id="historyList" class="timeline" role="list"></div>
     </section>
 
     <div class="board-grid two-col" data-section-pair>
@@ -899,12 +1459,13 @@ textarea {
       </section>
     </div>
 
-    <!-- 오늘의 안부 / 방명록 -->
+    <!-- 안부 쪽지함 / 방명록 -->
     <section class="panel" data-section="notes" id="notePanel">
       <div class="panel-head">
         <h2 class="panel-title">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>
           안부 쪽지함
+          <span class="title-sub">한 장씩 붙이는 마음</span>
         </h2>
         <button type="button" class="btn-sm btn-primary" id="btnAddNote">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
@@ -920,7 +1481,7 @@ textarea {
             <select id="noteColor">
               <option value="yellow">햇살 노랑</option>
               <option value="peach">따뜻한 복숭아</option>
-              <option value="mint">산뜻한 민트</option>
+              <option value="mint">산뜻한 세이지</option>
             </select>
           </label>
         </div>
@@ -941,6 +1502,7 @@ textarea {
         <h2 class="panel-title">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-image"></use></svg>
           가족 앨범
+          <span class="title-sub">폴라로이드로 걸어 둔 순간</span>
         </h2>
         <button type="button" class="btn-sm btn-primary" id="btnAddPhoto">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>
@@ -965,6 +1527,11 @@ textarea {
   </main>
 
   <div class="footer-note">
+    <div class="footer-paws" aria-hidden="true">
+      <svg class="paw-icon"><use href="#glyph-paw"></use></svg>
+      <svg class="paw-icon"><use href="#glyph-paw"></use></svg>
+      <svg class="paw-icon"><use href="#glyph-paw"></use></svg>
+    </div>
     <p class="hint">이 주소를 가족에게 보내 함께 채워 보세요. 지금은 이 브라우저에만 저장되고, 다음 단계에서 가족 모두가 함께 쓰도록 연결할 예정이에요.</p>
     <span class="mode-badge" id="modeBadge">저장 방식: 이 기기에만 (local)</span>
   </div>
@@ -1012,7 +1579,9 @@ textarea {
     event: PREFIX_BASE + "event_",
     notice: PREFIX_BASE + "notice_",
     note: PREFIX_BASE + "note_",
-    photo: PREFIX_BASE + "photo_"
+    photo: PREFIX_BASE + "photo_",
+    history: PREFIX_BASE + "history_",
+    historyHidden: PREFIX_BASE + "historyHidden"
   };
 
   // ---------- 저장소 (지금은 localStorage · 다음 단계에서 원격으로 교체) ----------
@@ -1111,6 +1680,29 @@ textarea {
   const STARTER_NOTES = [
     { id: "sample-g1", author: "가족", text: "우리 가족 홈페이지 문을 열었어요!\n사진이나 안부 쪽지를 자유롭게 남겨 보세요.", color: "yellow", createdAt: "2026-12-23", starter: true }
   ];
+  const STARTER_HISTORY = [
+    {
+      id: "sample-h1",
+      date: "2024-05-18",
+      title: "우리 집 냥이와 만난 날",
+      memo: "작은 발소리와 함께 우리 집에 새 가족이 왔어요.\n이제 소파 한쪽은 냥이 자리!",
+      starter: true
+    },
+    {
+      id: "sample-h2",
+      date: "2025-08-09",
+      title: "가족 여행 추억",
+      memo: "함께 떠난 바닷가, 바람도 파도도 다 따뜻했던 하루.",
+      starter: true
+    },
+    {
+      id: "sample-h3",
+      date: "2026-12-23",
+      title: "우리 가족 홈페이지 문 열기",
+      memo: "우리 가족 이야기를 담는 작은 거실이 생겼어요.\n자주 들러 안부 남겨요.",
+      starter: true
+    }
+  ];
 
   function uid() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -1174,6 +1766,28 @@ textarea {
     confirmModal.classList.remove("hidden");
   }
 
+  // ---------- 사진 줄이기 공용 도우미 (최대 720px · JPEG) ----------
+  function resizeImageFile(file, maxWidth, quality, callback) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = Number(maxWidth) || 720;
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        callback(canvas.toDataURL("image/jpeg", Number(quality) || 0.72));
+      };
+      img.onerror = () => callback("");
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => callback("");
+    reader.readAsDataURL(file);
+  }
+
   // ---------- 제목 / 가훈 렌더 ----------
   function renderSiteHeader() {
     const title = Store.getMeta("title", CONFIG.site.title);
@@ -1184,6 +1798,10 @@ textarea {
   }
 
   // ---------- 가족 구성원 렌더 ----------
+  function isCatRole(role) {
+    return /고양이|냥|cat/i.test(role || "");
+  }
+
   function renderMembers() {
     const saved = Store.list("member").sort((a, b) => (a.order || 0) - (b.order || 0));
     const list = saved.length ? saved : STARTER_MEMBERS;
@@ -1195,7 +1813,12 @@ textarea {
 
       const av = document.createElement("div");
       av.className = "member-avatar";
-      av.textContent = (m.name || "?").trim().slice(0, 1);
+      if (isCatRole(m.role)) {
+        av.classList.add("is-cat");
+        av.innerHTML = '<svg class="paw-icon" aria-hidden="true"><use href="#glyph-paw"></use></svg>';
+      } else {
+        av.textContent = (m.name || "?").trim().slice(0, 1);
+      }
 
       const role = document.createElement("div");
       role.className = "member-role";
@@ -1342,6 +1965,141 @@ textarea {
     });
   }
 
+  // ---------- History 렌더 (우리 가족 발자취 타임라인) ----------
+  function getHiddenHistory() {
+    const raw = Store.getMeta("historyHidden", "[]");
+    const arr = safeParse(raw);
+    return Array.isArray(arr) ? arr : [];
+  }
+  function setHiddenHistory(ids) {
+    Store.setMeta("historyHidden", JSON.stringify(ids));
+  }
+
+  function renderHistory() {
+    const saved = Store.list("history");
+    const hidden = new Set(getHiddenHistory());
+    const savedById = new Map(saved.map(h => [h.id, h]));
+    const merged = [];
+
+    STARTER_HISTORY.forEach(s => {
+      if (hidden.has(s.id)) return;
+      const override = savedById.get(s.id);
+      merged.push(override ? { ...override, starter: false } : s);
+      savedById.delete(s.id);
+    });
+    for (const h of savedById.values()) merged.push(h);
+
+    merged.sort((a, b) =>
+      (b.date || "").localeCompare(a.date || "") ||
+      (b.createdAt || "").localeCompare(a.createdAt || "")
+    );
+
+    const container = document.getElementById("historyList");
+    container.innerHTML = "";
+    if (!merged.length) {
+      container.innerHTML = `<div class="empty-state">
+        <img src="./assets/cat-corner.webp" alt="" class="empty-cat" loading="lazy">
+        <p>아직 남긴 발자취가 없어요.<br>위 <strong>기록 추가</strong> 버튼으로 우리 가족의 첫 추억을 남겨 보세요.</p>
+      </div>`;
+      return;
+    }
+
+    merged.forEach(h => {
+      const li = document.createElement("li");
+      li.className = "timeline-item";
+      li.setAttribute("role", "listitem");
+
+      const [y, m, d] = (h.date || "").split("-");
+      const dateEl = document.createElement("div");
+      dateEl.className = "timeline-date";
+      const yr = document.createElement("span");
+      yr.className = "timeline-year";
+      yr.textContent = y ? `${y}.` : "";
+      const md = document.createElement("span");
+      md.className = "timeline-md";
+      md.textContent = (m && d) ? `${Number(m)}월 ${Number(d)}일` : (h.date || "");
+      dateEl.append(yr, md);
+
+      const mark = document.createElement("div");
+      mark.className = "timeline-mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.innerHTML = '<svg class="paw-icon"><use href="#glyph-paw"></use></svg>';
+
+      const card = document.createElement("article");
+      card.className = "timeline-card";
+
+      const title = document.createElement("h3");
+      title.className = "timeline-title";
+      title.textContent = h.title || "";
+      card.appendChild(title);
+
+      if (h.memo) {
+        const memo = document.createElement("p");
+        memo.className = "timeline-memo";
+        memo.textContent = h.memo;
+        card.appendChild(memo);
+      }
+
+      if (h.photo) {
+        const fig = document.createElement("figure");
+        fig.className = "timeline-figure";
+        const img = document.createElement("img");
+        img.src = h.photo;
+        img.alt = h.title ? `${h.title} 사진` : "추억 사진";
+        img.loading = "lazy";
+        fig.appendChild(img);
+        card.appendChild(fig);
+      }
+
+      const foot = document.createElement("div");
+      foot.className = "timeline-foot";
+      if (h.starter) {
+        const badge = document.createElement("span");
+        badge.className = "starter-badge";
+        badge.textContent = "예시 · 수정 가능";
+        foot.appendChild(badge);
+      } else {
+        const spacer = document.createElement("span");
+        foot.appendChild(spacer);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "item-actions timeline-actions";
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "btn-sm btn-ghost";
+      editBtn.textContent = "수정";
+      editBtn.addEventListener("click", () => openHistoryForm(h));
+      actions.appendChild(editBtn);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn-sm btn-ghost";
+      delBtn.textContent = "삭제";
+      delBtn.addEventListener("click", () => {
+        askConfirm(`"${h.title}" 기록을 지울까요?`, () => {
+          Store.remove("history", h.id);
+          if (STARTER_HISTORY.some(s => s.id === h.id)) {
+            const ids = getHiddenHistory();
+            if (!ids.includes(h.id)) {
+              ids.push(h.id);
+              setHiddenHistory(ids);
+            }
+          }
+          renderAll();
+        });
+      });
+      actions.appendChild(delBtn);
+
+      foot.appendChild(actions);
+      card.appendChild(foot);
+
+      li.append(dateEl, mark, card);
+      container.appendChild(li);
+    });
+  }
+
   // ---------- 공지 렌더 ----------
   function renderNotices() {
     const saved = Store.list("notice").sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
@@ -1442,7 +2200,10 @@ textarea {
     const container = document.getElementById("photoList");
     container.innerHTML = "";
     if (!list.length) {
-      container.innerHTML = '<div class="empty-state">아직 올라온 사진이 없어요.<br>위 <strong>사진 올리기</strong> 버튼으로 첫 사진을 걸어 보세요!</div>';
+      container.innerHTML = `<div class="empty-state">
+        <img src="./assets/cat-corner.webp" alt="" class="empty-cat" loading="lazy">
+        <p>아직 올라온 사진이 없어요.<br>위 <strong>사진 올리기</strong> 버튼으로 첫 사진을 걸어 보세요!</p>
+      </div>`;
       return;
     }
     list.forEach(p => {
@@ -1480,6 +2241,7 @@ textarea {
   function renderAll() {
     renderSiteHeader();
     renderMembers();
+    renderHistory();
     renderEvents();
     renderNotices();
     renderNotes();
@@ -1532,6 +2294,86 @@ textarea {
     renderAll();
   });
 
+  // ---------- History 폼 ----------
+  const historyForm = document.getElementById("historyForm");
+  const historyFile = document.getElementById("historyFile");
+  const historyPhotoPreview = document.getElementById("historyPhotoPreview");
+  const historyPhotoPreviewWrap = document.getElementById("historyPhotoPreviewWrap");
+  let historyPhotoData = "";
+
+  function setHistoryPreview(dataUrl) {
+    historyPhotoData = dataUrl || "";
+    if (historyPhotoData) {
+      historyPhotoPreview.src = historyPhotoData;
+      historyPhotoPreviewWrap.classList.remove("hidden");
+    } else {
+      historyPhotoPreview.removeAttribute("src");
+      historyPhotoPreviewWrap.classList.add("hidden");
+    }
+  }
+
+  function openHistoryForm(item) {
+    document.getElementById("historyEditId").value = item ? item.id : "";
+    document.getElementById("historyDate").value = item ? (item.date || "") : new Date().toISOString().slice(0, 10);
+    document.getElementById("historyTitle").value = item ? (item.title || "") : "";
+    document.getElementById("historyMemo").value = item ? (item.memo || "") : "";
+    historyFile.value = "";
+    setHistoryPreview(item && item.photo ? item.photo : "");
+    historyForm.classList.remove("hidden");
+    historyForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (!item) {
+      setTimeout(() => {
+        try { document.getElementById("historyTitle").focus({ preventScroll: true }); } catch { /* ignore */ }
+      }, 250);
+    }
+  }
+
+  document.getElementById("btnAddHistory").addEventListener("click", () => openHistoryForm(null));
+  document.getElementById("btnCancelHistory").addEventListener("click", () => {
+    historyForm.reset();
+    historyFile.value = "";
+    setHistoryPreview("");
+    historyForm.classList.add("hidden");
+  });
+  document.getElementById("btnRemoveHistoryPhoto").addEventListener("click", () => {
+    historyFile.value = "";
+    setHistoryPreview("");
+  });
+  historyFile.addEventListener("change", () => {
+    const file = historyFile.files && historyFile.files[0];
+    if (!file) return;
+    resizeImageFile(file, CONFIG.storage.photoMaxWidth, CONFIG.storage.photoQuality, dataUrl => {
+      if (dataUrl) setHistoryPreview(dataUrl);
+    });
+  });
+  historyForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const editId = document.getElementById("historyEditId").value;
+    const date = document.getElementById("historyDate").value;
+    const title = document.getElementById("historyTitle").value.trim();
+    if (!date || !title) return;
+    const id = editId || uid();
+    const existing = Store.list("history").find(x => x.id === id);
+    const createdAt = existing && existing.createdAt ? existing.createdAt : new Date().toISOString();
+    try {
+      Store.save("history", id, {
+        date,
+        title,
+        memo: document.getElementById("historyMemo").value.trim(),
+        photo: historyPhotoData,
+        createdAt
+      });
+    } catch {
+      askConfirm("저장 공간이 가득 찼어요. 사진을 빼거나 오래된 기록을 정리한 뒤 다시 저장해 주세요.", () => {});
+      return;
+    }
+    historyForm.reset();
+    historyFile.value = "";
+    setHistoryPreview("");
+    historyForm.classList.add("hidden");
+    renderAll();
+  });
+
   // ---------- 기념일 폼 ----------
   const eventForm = document.getElementById("eventForm");
   document.getElementById("btnAddEvent").addEventListener("click", () => eventForm.classList.toggle("hidden"));
@@ -1581,7 +2423,7 @@ textarea {
     renderAll();
   });
 
-  // ---------- 사진 업로드 (줄여서 저장) ----------
+  // ---------- 앨범 사진 업로드 (줄여서 저장) ----------
   const photoForm = document.getElementById("photoForm");
   const photoFile = document.getElementById("photoFile");
   const photoPreview = document.getElementById("photoPreview");
@@ -1600,24 +2442,12 @@ textarea {
   photoFile.addEventListener("change", () => {
     const file = photoFile.files && photoFile.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => {
-        const maxW = Number(CONFIG.storage.photoMaxWidth) || 720;
-        const scale = Math.min(1, maxW / img.width);
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(img.width * scale));
-        canvas.height = Math.max(1, Math.round(img.height * scale));
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        pendingDataUrl = canvas.toDataURL("image/jpeg", Number(CONFIG.storage.photoQuality) || 0.72);
-        photoPreview.src = pendingDataUrl;
-        photoPreview.classList.remove("hidden");
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
+    resizeImageFile(file, CONFIG.storage.photoMaxWidth, CONFIG.storage.photoQuality, dataUrl => {
+      if (!dataUrl) return;
+      pendingDataUrl = dataUrl;
+      photoPreview.src = pendingDataUrl;
+      photoPreview.classList.remove("hidden");
+    });
   });
 
   photoForm.addEventListener("submit", e => {

@@ -45,7 +45,8 @@ window.FAMILY_SITE_CONFIG = {
       events: "events",
       notices: "notices",
       notes: "notes",
-      photos: "photos"
+      photos: "photos",
+      history: "history"
     },
     photosFolder: "family-photos"
   },
@@ -55,6 +56,15 @@ window.FAMILY_SITE_CONFIG = {
     enabled: false,
     url: "",
     anonKey: "",
-    table: "family_home_items"
+    table: "family_home_items",
+    // 테이블을 종류별로 나눌 때 쓸 이름
+    tables: {
+      members: "members",
+      events: "events",
+      notices: "notices",
+      notes: "notes",
+      photos: "photos",
+      history: "history"
+    }
   }
 };

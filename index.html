@@ -283,6 +283,7 @@ button, .btn, .link-btn {
   justify-content: center;
   gap: 6px;
   text-decoration: none;
+  white-space: nowrap;
   transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -433,6 +434,8 @@ button:active, .btn:active, .link-btn:active {
   gap: 10px;
   margin-bottom: 14px;
 }
+
+.panel-head > button { flex: none; }
 
 .panel-title {
   margin: 0;

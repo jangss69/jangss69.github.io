@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>장성수네 가족 홈</title>
+<meta name="description" content="함께 웃고, 서로 챙기는 우리 가족의 작은 거실">
+<meta name="theme-color" content="#DCE7DC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/*
+  세이지 그린 거실 벽면(#DCE7DC)에 원목 액자를 건 우리 집 게시판.
+  나무 문패 헤더 · 구성원 액자 · 다가오는 기념일 · 포스트잇 안부 쪽지 · 가족 앨범이
+  넓은 화면에서는 나란히, 휴대폰에서는 위에서 아래로 자연스럽게 이어집니다.
+*/
+
+:root {
+  --wall: #DCE7DC;
+  --wall-deep: #CAD8CA;
+  --wood: #7B4F35;
+  --wood-dark: #5C3924;
+  --frame: #FAF7F0;
+  --frame-line: #C8BDA9;
+  --ink: #1E2820;
+  --ink-soft: #435246;
+  --accent: #B84A27;
+  --accent-ink: #FFFFFF;
+  --note-yellow: #FFF1B8;
+  --note-peach: #FFE0D1;
+  --note-mint: #E2F2E6;
+  --note-ink: #2C2418;
+  --danger: #B02E26;
+  --shadow: 0 3px 10px rgba(30, 40, 32, 0.12);
+  --shadow-lg: 0 8px 24px rgba(30, 40, 32, 0.18);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall: #18231C;
+    --wall-deep: #111A14;
+    --wood: #A37252;
+    --wood-dark: #6D4730;
+    --frame: #243128;
+    --frame-line: #3B4E40;
+    --ink: #F2EFE8;
+    --ink-soft: #C2CCC3;
+    --accent: #E27A54;
+    --accent-ink: #18130E;
+    --note-yellow: #4A4223;
+    --note-peach: #4D3127;
+    --note-mint: #243B2C;
+    --note-ink: #F7F1E3;
+    --danger: #F0736B;
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 250, 232, 0.35), transparent 45%),
+    linear-gradient(180deg, var(--wall) 0%, var(--wall-deep) 100%);
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 16px 24px;
+}
+
+@media (min-width: 760px) {
+  .wrap { padding: 28px 28px 36px; }
+}
+
+/* 나무 문패 헤더 */
+.signboard {
+  position: relative;
+  background: var(--frame);
+  border: 3px solid var(--wood);
+  border-radius: 18px;
+  padding: 20px 18px 18px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.signboard-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-img {
+  width: 68px;
+  height: 68px;
+  display: block;
+}
+
+.family-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.family-motto {
+  margin: 0;
+  font-family: "Gaegu", "Pretendard", sans-serif;
+  font-size: clamp(20px, 4.2vw, 25px);
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+.signboard-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* 버튼 & 입력 공통 */
+button, .btn, .link-btn {
+  font-family: "Pretendard", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--frame-line);
+  background: var(--frame);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active, .btn:active, .link-btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--frame-line);
+}
+
+.btn-danger {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: transparent;
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.glyph {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 섹션 내비게이션 */
+.wall-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.wall-tabs::-webkit-scrollbar { display: none; }
+
+.wall-tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--frame-line);
+  background: var(--frame);
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.wall-tab.active {
+  background: var(--wood);
+  border-color: var(--wood);
+  color: #FFFFFF;
+}
+
+/* 레이아웃 그리드 */
+.board-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (min-width: 820px) {
+  .board-grid.two-col {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+  }
+}
+
+.panel {
+  background: var(--frame);
+  border: 1.5px solid var(--frame-line);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.panel-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 다음 기념일 배너 */
+.next-banner {
+  background: var(--wood);
+  color: #FAF7F0;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.next-banner-main { min-width: 0; }
+.next-banner-label {
+  font-size: 13px;
+  opacity: 0.9;
+}
+.next-banner-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
+  margin: 2px 0 0;
+  word-break: keep-all;
+}
+.next-banner-dday {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 28px;
+  white-space: nowrap;
+  flex: none;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 6px 14px;
+  border-radius: 12px;
+}
+
+/* 구성원 액자 */
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.member-card {
+  position: relative;
+  background: var(--wall);
+  border: 2px solid var(--wood);
+  border-radius: 14px;
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.member-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
+}
+
+.member-role {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.member-name {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 20px;
+  color: var(--ink);
+  margin: 0;
+}
+
+.member-meta {
+  font-size: 14px;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.member-bio {
+  font-size: 14px;
+  color: var(--ink);
+  margin-top: 2px;
+  word-break: keep-all;
+}
+
+.item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* 기념일 리스트 */
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--frame-line);
+  border-radius: 12px;
+  background: var(--wall);
+}
+
+.event-info { min-width: 0; flex: 1; }
+.event-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.event-date {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.event-dday {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 18px;
+  color: var(--accent);
+  white-space: nowrap;
+  flex: none;
+}
+
+/* 포스트잇 방명록 / 안부 쪽지 */
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.sticky-note {
+  border-radius: 10px;
+  padding: 14px 14px 10px;
+  color: var(--note-ink);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sticky-yellow { background: var(--note-yellow); }
+.sticky-peach { background: var(--note-peach); }
+.sticky-mint { background: var(--note-mint); }
+
+.note-text {
+  font-family: "Gaegu", "Pretendard", sans-serif;
+  font-size: 21px;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.note-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top: auto;
+}
+
+.note-del {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--note-ink);
+  opacity: 0.7;
+}
+
+/* 가족 공지 */
+.notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notice-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--frame-line);
+  background: var(--wall);
+}
+
+.notice-row.done .notice-text {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.notice-check {
+  width: 28px;
+  height: 28px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  padding: 0;
+}
+
+.notice-text {
+  flex: 1;
+  font-size: 16px;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+/* 앨범 */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.polaroid {
+  background: var(--frame);
+  border: 1.5px solid var(--frame-line);
+  border-radius: 10px;
+  padding: 8px 8px 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.polaroid-cap {
+  font-family: "Gaegu", "Pretendard", sans-serif;
+  font-size: 18px;
+  color: var(--ink);
+  text-align: center;
+  word-break: break-word;
+}
+
+.polaroid-meta {
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* 폼 */
+.form-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1.5px solid var(--wood);
+  border-radius: 12px;
+  background: var(--wall);
+  margin-bottom: 14px;
+}
+
+.form-sheet label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+input[type="text"],
+input[type="date"],
+input[type="file"],
+textarea,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--frame-line);
+  background: var(--frame);
+  color: var(--ink);
+  font-family: "Pretendard", sans-serif;
+  font-size: 16px;
+}
+
+input[type="file"] {
+  padding: 8px;
+}
+
+textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 420px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* 안내 문구 */
+.hint {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+  word-break: keep-all;
+}
+
+.starter-badge {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: var(--wall-deep);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* 모달(인라인 확인) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 22, 17, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 340px;
+  background: var(--frame);
+  border: 2px solid var(--wood);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.modal-box p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.modal-actions button { flex: 1; }
+
+.photo-preview {
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--frame-line);
+}
+
+.hidden { display: none !important; }
+
+.empty-state {
+  text-align: center;
+  padding: 22px 12px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.footer-note {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.mode-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: var(--wall-deep);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+</style>
+</head>
+<body>
+
+<!-- 인라인 아이콘 모음 (외부 이미지 없이 어디서나 표시) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="glyph-pencil" viewBox="0 0 24 24">
+      <path d="M4 20h4l10-10-4-4L4 16v4z"/>
+      <path d="M13.5 6.5l4 4"/>
+    </symbol>
+    <symbol id="glyph-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>
+    </symbol>
+    <symbol id="glyph-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="glyph-calendar" viewBox="0 0 24 24">
+      <rect x="4" y="5" width="16" height="15" rx="2.5"/>
+      <path d="M4 10h16M8 3v4M16 3v4"/>
+    </symbol>
+    <symbol id="glyph-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M8 12.5l2.7 2.7L16 9.8"/>
+    </symbol>
+    <symbol id="glyph-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+    </symbol>
+    <symbol id="glyph-heart" viewBox="0 0 24 24">
+      <path d="M12 20.2s-7.5-4.6-7.5-9.8A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.8c0 5.2-7.5 9.8-7.5 9.8z"/>
+    </symbol>
+    <symbol id="glyph-image" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="14" rx="2.5"/>
+      <circle cx="9" cy="10" r="1.6"/>
+      <path d="M5 17l4.5-4.5 3.5 3.5 2.5-2.5L20 17"/>
+    </symbol>
+    <symbol id="glyph-camera" viewBox="0 0 24 24">
+      <path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/>
+      <circle cx="12" cy="13.5" r="3.5"/>
+    </symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/>
+    </symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="signboard">
+    <div class="signboard-head">
+      <!-- 우리 집 그림 (인라인 SVG) -->
+      <svg class="home-img" viewBox="0 0 64 64" role="img" aria-label="우리 집">
+        <path d="M5 31 L32 8 L59 31" fill="none" stroke="#7B4F35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 29 V54 H52 V29" fill="#FAF7F0" stroke="#7B4F35" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="43" y="10" width="6" height="12" rx="1" fill="#7B4F35"/>
+        <path d="M32 24.5 c-1.8-2.6 -5.6-1.6 -5.6 1.4 c0 2.4 3.4 4.3 5.6 5.9 c2.2-1.6 5.6-3.5 5.6-5.9 c0-3 -3.8-4 -5.6-1.4z" fill="#B84A27"/>
+        <path d="M27 54 V42 a5 5 0 0 1 10 0 V54" fill="#B84A27" stroke="#7B4F35" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="35" cy="48" r="1.2" fill="#FAF7F0"/>
+        <rect x="15" y="34" width="8" height="8" rx="1" fill="#DCE7DC" stroke="#7B4F35" stroke-width="2"/>
+        <path d="M19 34v8M15 38h8" stroke="#7B4F35" stroke-width="1.5"/>
+      </svg>
+      <h1 class="family-title" id="siteTitle">장성수네 가족 홈</h1>
+      <p class="family-motto" id="siteMotto">함께 웃고, 서로 챙기는 따뜻한 우리 집</p>
+    </div>
+    <div class="signboard-actions">
+      <button type="button" class="btn-ghost" id="btnEditSite">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+        문패 고치기
+      </button>
+    </div>
+  </header>
+
+  <form id="siteForm" class="form-sheet hidden">
+    <label>홈페이지 제목
+      <input type="text" id="inputSiteTitle" maxlength="30" placeholder="예: 장성수네 가족 홈">
+    </label>
+    <label>우리 가족 한마디 (가훈)
+      <input type="text" id="inputSiteMotto" maxlength="60" placeholder="예: 함께 웃고, 서로 챙기는 따뜻한 우리 집">
+    </label>
+    <div class="form-actions">
+      <button type="button" id="btnCancelSite">취소</button>
+      <button type="submit" class="btn-primary">저장</button>
+    </div>
+  </form>
+
+  <nav class="wall-tabs" aria-label="게시판 구역">
+    <button type="button" class="wall-tab active" data-tab="all">전체 보기</button>
+    <button type="button" class="wall-tab" data-tab="members">가족 소개</button>
+    <button type="button" class="wall-tab" data-tab="events">기념일</button>
+    <button type="button" class="wall-tab" data-tab="notes">안부·공지</button>
+    <button type="button" class="wall-tab" data-tab="photos">가족 앨범</button>
+  </nav>
+
+  <div id="nextEventBanner" class="next-banner hidden">
+    <div class="next-banner-main">
+      <div class="next-banner-label">다가오는 가족 날</div>
+      <div class="next-banner-title" id="nextEventTitle"></div>
+    </div>
+    <div class="next-banner-dday" id="nextEventDday"></div>
+  </div>
+
+  <main id="sectionWrap" class="board-grid">
+    <!-- 가족 소개 -->
+    <section class="panel" data-section="members">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-user"></use></svg>
+          우리 가족
+        </h2>
+        <button type="button" class="btn-sm btn-primary" id="btnAddMember">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          추가
+        </button>
+      </div>
+      <form id="memberForm" class="form-sheet hidden">
+        <input type="hidden" id="memberEditId">
+        <div class="form-row">
+          <label>이름
+            <input type="text" id="memberName" maxlength="20" required placeholder="예: 장성수">
+          </label>
+          <label>역할
+            <input type="text" id="memberRole" maxlength="20" placeholder="예: 아빠, 엄마, 큰딸">
+          </label>
+        </div>
+        <label>생일
+          <input type="date" id="memberBirthday">
+        </label>
+        <label>한마디 / 좋아하는 것
+          <input type="text" id="memberBio" maxlength="60" placeholder="예: 가족과 함께하는 여행">
+        </label>
+        <div class="form-actions">
+          <button type="button" id="btnCancelMember">취소</button>
+          <button type="submit" class="btn-primary">저장</button>
+        </div>
+      </form>
+      <div id="memberList" class="member-grid"></div>
+    </section>
+
+    <div class="board-grid two-col" data-section-pair>
+      <!-- 다가오는 기념일 -->
+      <section class="panel" data-section="events">
+        <div class="panel-head">
+          <h2 class="panel-title">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+            기념일·일정
+          </h2>
+          <button type="button" class="btn-sm btn-primary" id="btnAddEvent">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            추가
+          </button>
+        </div>
+        <form id="eventForm" class="form-sheet hidden">
+          <label>일정 / 기념일 이름
+            <input type="text" id="eventTitle" maxlength="30" required placeholder="예: 설날 가족 모임">
+          </label>
+          <div class="form-row">
+            <label>날짜
+              <input type="date" id="eventDate" required>
+            </label>
+            <label>반복
+              <select id="eventRepeat">
+                <option value="none">한 번만</option>
+                <option value="yearly">매년 반복</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="btnCancelEvent">취소</button>
+            <button type="submit" class="btn-primary">저장</button>
+          </div>
+        </form>
+        <div id="eventList" class="event-list"></div>
+      </section>
+
+      <!-- 가족 공지 / 할 일 -->
+      <section class="panel" data-section="notes" id="noticePanel">
+        <div class="panel-head">
+          <h2 class="panel-title">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+            가족 공지
+          </h2>
+          <button type="button" class="btn-sm btn-primary" id="btnAddNotice">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            추가
+          </button>
+        </div>
+        <form id="noticeForm" class="form-sheet hidden">
+          <label>함께 기억할 일
+            <input type="text" id="noticeText" maxlength="80" required placeholder="예: 주말 저녁 식사 메뉴 정하기">
+          </label>
+          <div class="form-actions">
+            <button type="button" id="btnCancelNotice">취소</button>
+            <button type="submit" class="btn-primary">올리기</button>
+          </div>
+        </form>
+        <div id="noticeList" class="notice-list"></div>
+      </section>
+    </div>
+
+    <!-- 오늘의 안부 / 방명록 -->
+    <section class="panel" data-section="notes" id="notePanel">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>
+          안부 쪽지함
+        </h2>
+        <button type="button" class="btn-sm btn-primary" id="btnAddNote">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          쪽지 쓰기
+        </button>
+      </div>
+      <form id="noteForm" class="form-sheet hidden">
+        <div class="form-row">
+          <label>쓴 사람
+            <input type="text" id="noteAuthor" maxlength="16" placeholder="예: 아빠">
+          </label>
+          <label>쪽지 색깔
+            <select id="noteColor">
+              <option value="yellow">햇살 노랑</option>
+              <option value="peach">따뜻한 복숭아</option>
+              <option value="mint">산뜻한 민트</option>
+            </select>
+          </label>
+        </div>
+        <label>남길 말
+          <textarea id="noteText" maxlength="160" required placeholder="오늘 가족들에게 전하고 싶은 말을 적어 보세요"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" id="btnCancelNote">취소</button>
+          <button type="submit" class="btn-primary">붙이기</button>
+        </div>
+      </form>
+      <div id="noteList" class="note-grid"></div>
+    </section>
+
+    <!-- 가족 앨범 -->
+    <section class="panel" data-section="photos">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-image"></use></svg>
+          가족 앨범
+        </h2>
+        <button type="button" class="btn-sm btn-primary" id="btnAddPhoto">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>
+          사진 올리기
+        </button>
+      </div>
+      <form id="photoForm" class="form-sheet hidden">
+        <label>사진 고르기
+          <input type="file" id="photoFile" accept="image/*" required>
+        </label>
+        <img id="photoPreview" class="photo-preview hidden" alt="미리보기">
+        <label>사진 설명
+          <input type="text" id="photoCaption" maxlength="40" placeholder="예: 가족 나들이 날">
+        </label>
+        <div class="form-actions">
+          <button type="button" id="btnCancelPhoto">취소</button>
+          <button type="submit" class="btn-primary">앨범에 걸기</button>
+        </div>
+      </form>
+      <div id="photoList" class="photo-grid"></div>
+    </section>
+  </main>
+
+  <div class="footer-note">
+    <p class="hint">이 주소를 가족에게 보내 함께 채워 보세요. 지금은 이 브라우저에만 저장되고, 다음 단계에서 가족 모두가 함께 쓰도록 연결할 예정이에요.</p>
+    <span class="mode-badge" id="modeBadge">저장 방식: 이 기기에만 (local)</span>
+  </div>
+</div>
+
+<!-- 인라인 삭제 확인 창 -->
+<div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmMessage">
+  <div class="modal-box">
+    <p id="confirmMessage">정말 지울까요?</p>
+    <div class="modal-actions">
+      <button type="button" id="confirmNo">취소</button>
+      <button type="button" class="btn-danger" id="confirmYes">지우기</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  // ---------- 설정 읽기 (config.js) ----------
+  const DEFAULT_CONFIG = {
+    mode: "local",
+    site: {
+      title: "장성수네 가족 홈",
+      motto: "함께 웃고, 서로 챙기는 따뜻한 우리 집",
+      defaultTab: "all"
+    },
+    storage: { prefix: "fam_", photoMaxWidth: 720, photoQuality: 0.72 }
+  };
+  const rawConfig = window.FAMILY_SITE_CONFIG || {};
+  const CONFIG = {
+    ...DEFAULT_CONFIG,
+    ...rawConfig,
+    site: { ...DEFAULT_CONFIG.site, ...(rawConfig.site || {}) },
+    storage: { ...DEFAULT_CONFIG.storage, ...(rawConfig.storage || {}) }
+  };
+  const MODE = CONFIG.mode || "local";
+  const PREFIX_BASE = CONFIG.storage.prefix || "fam_";
+  const PREFIX = {
+    title: PREFIX_BASE + "title",
+    motto: PREFIX_BASE + "motto",
+    member: PREFIX_BASE + "member_",
+    event: PREFIX_BASE + "event_",
+    notice: PREFIX_BASE + "notice_",
+    note: PREFIX_BASE + "note_",
+    photo: PREFIX_BASE + "photo_"
+  };
+
+  // ---------- 저장소 (지금은 localStorage · 다음 단계에서 원격으로 교체) ----------
+  // localStorage가 막힌 환경(사생활 보호 모드 등)에서는 메모리 저장으로 대체합니다.
+  const memory = new Map();
+
+  function lsGet(key) {
+    try {
+      const v = localStorage.getItem(key);
+      return v !== null ? v : (memory.has(key) ? memory.get(key) : null);
+    } catch {
+      return memory.has(key) ? memory.get(key) : null;
+    }
+  }
+
+  function lsSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (err) {
+      const quota = err && (err.name === "QuotaExceededError" || err.code === 22 || err.code === 1014);
+      if (quota) throw err;
+      memory.set(key, value);
+      return false;
+    }
+  }
+
+  function lsRemove(key) {
+    try { localStorage.removeItem(key); } catch { /* ignore */ }
+    memory.delete(key);
+  }
+
+  function lsKeys() {
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      for (const k of memory.keys()) if (!keys.includes(k)) keys.push(k);
+      return keys;
+    } catch {
+      return Array.from(memory.keys());
+    }
+  }
+
+  function safeParse(raw) {
+    try { return JSON.parse(raw); } catch { return null; }
+  }
+
+  // 데이터 접근은 모두 Store 하나를 통합니다.
+  // (다음 단계에서 Firebase/Supabase를 붙일 때 list/save/remove만 바꾸면 됩니다.)
+  const Store = {
+    list(kind) {
+      const prefix = PREFIX[kind];
+      const items = [];
+      lsKeys().forEach(k => {
+        if (k && k.startsWith(prefix)) {
+          const val = safeParse(lsGet(k));
+          if (val) items.push({ key: k, ...val });
+        }
+      });
+      return items;
+    },
+    save(kind, id, obj) {
+      const key = PREFIX[kind] + id;
+      lsSet(key, JSON.stringify({ ...obj, id }));
+      return id;
+    },
+    remove(kind, id) {
+      lsRemove(PREFIX[kind] + id);
+    },
+    getMeta(name, fallback) {
+      return lsGet(PREFIX[name]) || fallback;
+    },
+    setMeta(name, value) {
+      lsSet(PREFIX[name], value);
+    }
+  };
+
+  if (MODE !== "local") {
+    // config.js에서 mode만 바꾸고 원격 저장 구현이 아직 없을 때를 대비한 안내
+    console.warn(`[가족 홈페이지] mode="${MODE}" 원격 저장 구현이 아직 없어 local 모드로 동작합니다.`);
+  }
+  const modeLabels = { local: "저장 방식: 이 기기에만 (local)", firebase: "저장 방식: Firebase", supabase: "저장 방식: Supabase" };
+  document.getElementById("modeBadge").textContent = modeLabels[MODE] || modeLabels.local;
+
+  // ---------- 첫 방문 예시 (localStorage에는 저장하지 않음 · 개인정보 없음) ----------
+  const STARTER_MEMBERS = [
+    { id: "sample-dad", name: "장성수", role: "가족 대표", birthday: "", bio: "우리 집 기둥", starter: true }
+  ];
+  const STARTER_EVENTS = [
+    { id: "sample-xmas", title: "크리스마스 가족 시간", date: "2026-12-25", repeat: "yearly", starter: true },
+    { id: "sample-newyear", title: "새해 첫날 떡국 먹기", date: "2027-01-01", repeat: "yearly", starter: true }
+  ];
+  const STARTER_NOTICES = [
+    { id: "sample-n1", text: "가족 구성원 이름과 생일 채우기", done: false, starter: true }
+  ];
+  const STARTER_NOTES = [
+    { id: "sample-g1", author: "가족", text: "우리 가족 홈페이지 문을 열었어요!\n사진이나 안부 쪽지를 자유롭게 남겨 보세요.", color: "yellow", createdAt: "2026-12-23", starter: true }
+  ];
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  // 상태 저장 (탭 기억)
+  function stateGet(key) {
+    try { return sessionStorage.getItem(key); } catch { return null; }
+  }
+  function stateSet(key, value) {
+    try { sessionStorage.setItem(key, value); } catch { /* ignore */ }
+  }
+
+  // ---------- 날짜 / D-day 계산 ----------
+  function daysUntil(dateStr, repeat) {
+    if (!dateStr) return null;
+    const parts = dateStr.split("-").map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return null;
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let target = new Date(parts[0], parts[1] - 1, parts[2]);
+    if (repeat === "yearly") {
+      target = new Date(today.getFullYear(), parts[1] - 1, parts[2]);
+      if (target < today) {
+        target = new Date(today.getFullYear() + 1, parts[1] - 1, parts[2]);
+      }
+    }
+    return Math.round((target - today) / 86400000);
+  }
+
+  function formatDday(diff) {
+    if (diff === null) return "";
+    if (diff === 0) return "D-DAY";
+    if (diff > 0) return "D-" + diff;
+    return "D+" + Math.abs(diff);
+  }
+
+  function formatKoreanDate(dateStr, repeat) {
+    if (!dateStr) return "";
+    const [y, m, d] = dateStr.split("-").map(Number);
+    if (!y || !m || !d) return dateStr;
+    return repeat === "yearly" ? `매년 ${m}월 ${d}일` : `${y}년 ${m}월 ${d}일`;
+  }
+
+  // ---------- 인라인 확인 모달 ----------
+  let confirmCallback = null;
+  const confirmModal = document.getElementById("confirmModal");
+  const confirmMessage = document.getElementById("confirmMessage");
+  document.getElementById("confirmNo").addEventListener("click", () => {
+    confirmModal.classList.add("hidden");
+    confirmCallback = null;
+  });
+  document.getElementById("confirmYes").addEventListener("click", () => {
+    confirmModal.classList.add("hidden");
+    if (confirmCallback) confirmCallback();
+    confirmCallback = null;
+  });
+  function askConfirm(msg, onYes) {
+    confirmMessage.textContent = msg;
+    confirmCallback = onYes;
+    confirmModal.classList.remove("hidden");
+  }
+
+  // ---------- 제목 / 가훈 렌더 ----------
+  function renderSiteHeader() {
+    const title = Store.getMeta("title", CONFIG.site.title);
+    const motto = Store.getMeta("motto", CONFIG.site.motto);
+    document.getElementById("siteTitle").textContent = title;
+    document.getElementById("siteMotto").textContent = motto;
+    document.title = title;
+  }
+
+  // ---------- 가족 구성원 렌더 ----------
+  function renderMembers() {
+    const saved = Store.list("member").sort((a, b) => (a.order || 0) - (b.order || 0));
+    const list = saved.length ? saved : STARTER_MEMBERS;
+    const container = document.getElementById("memberList");
+    container.innerHTML = "";
+    list.forEach(m => {
+      const card = document.createElement("div");
+      card.className = "member-card";
+
+      const av = document.createElement("div");
+      av.className = "member-avatar";
+      av.textContent = (m.name || "?").trim().slice(0, 1);
+
+      const role = document.createElement("div");
+      role.className = "member-role";
+      role.textContent = m.role || "가족";
+
+      const name = document.createElement("h3");
+      name.className = "member-name";
+      name.textContent = m.name || "";
+
+      card.append(av, role, name);
+
+      if (m.birthday) {
+        const meta = document.createElement("div");
+        meta.className = "member-meta";
+        const diff = daysUntil(m.birthday, "yearly");
+        meta.textContent = `${formatKoreanDate(m.birthday, "yearly")} · 생일 ${formatDday(diff)}`;
+        card.appendChild(meta);
+      }
+
+      if (m.bio) {
+        const bio = document.createElement("div");
+        bio.className = "member-bio";
+        bio.textContent = m.bio;
+        card.appendChild(bio);
+      }
+
+      if (m.starter) {
+        const badge = document.createElement("span");
+        badge.className = "starter-badge";
+        badge.textContent = "예시 · 수정 가능";
+        card.appendChild(badge);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "item-actions";
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "btn-sm btn-ghost";
+      editBtn.textContent = "수정";
+      editBtn.addEventListener("click", () => openMemberForm(m));
+      actions.appendChild(editBtn);
+
+      if (!m.starter) {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-sm btn-ghost";
+        delBtn.textContent = "삭제";
+        delBtn.addEventListener("click", () => {
+          askConfirm(`${m.name}님을 가족 목록에서 지울까요?`, () => {
+            Store.remove("member", m.id);
+            renderAll();
+          });
+        });
+        actions.appendChild(delBtn);
+      }
+
+      card.appendChild(actions);
+      container.appendChild(card);
+    });
+  }
+
+  // ---------- 기념일 / 일정 렌더 (생일도 자동 포함) ----------
+  function renderEvents() {
+    const savedEvents = Store.list("event");
+    const events = savedEvents.length ? [...savedEvents] : [...STARTER_EVENTS];
+
+    const savedMembers = Store.list("member");
+    const members = savedMembers.length ? savedMembers : STARTER_MEMBERS;
+    members.forEach(m => {
+      if (m.birthday) {
+        events.push({
+          id: "bday-" + m.id,
+          title: `${m.name}님 생일`,
+          date: m.birthday,
+          repeat: "yearly",
+          fromBirthday: true
+        });
+      }
+    });
+
+    const enriched = events
+      .map(e => ({ ...e, diff: daysUntil(e.date, e.repeat) }))
+      .filter(e => e.diff !== null)
+      .sort((a, b) => {
+        if (a.diff >= 0 && b.diff < 0) return -1;
+        if (a.diff < 0 && b.diff >= 0) return 1;
+        return a.diff - b.diff;
+      });
+
+    // 상단 D-day 배너
+    const upcoming = enriched.find(e => e.diff >= 0);
+    const banner = document.getElementById("nextEventBanner");
+    if (upcoming) {
+      document.getElementById("nextEventTitle").textContent = upcoming.title;
+      document.getElementById("nextEventDday").textContent = formatDday(upcoming.diff);
+      banner.classList.remove("hidden");
+    } else {
+      banner.classList.add("hidden");
+    }
+
+    const container = document.getElementById("eventList");
+    container.innerHTML = "";
+    if (!enriched.length) {
+      container.innerHTML = '<div class="empty-state">등록된 기념일이 아직 없어요.</div>';
+      return;
+    }
+
+    enriched.forEach(e => {
+      const row = document.createElement("div");
+      row.className = "event-row";
+
+      const info = document.createElement("div");
+      info.className = "event-info";
+      const t = document.createElement("div");
+      t.className = "event-title";
+      t.textContent = e.title;
+      const d = document.createElement("div");
+      d.className = "event-date";
+      d.textContent = formatKoreanDate(e.date, e.repeat);
+      info.append(t, d);
+
+      const dday = document.createElement("div");
+      dday.className = "event-dday";
+      dday.textContent = formatDday(e.diff);
+
+      row.append(info, dday);
+
+      if (!e.starter && !e.fromBirthday) {
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn-sm btn-ghost";
+        del.setAttribute("aria-label", "일정 삭제");
+        del.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>';
+        del.addEventListener("click", () => {
+          askConfirm(`"${e.title}" 일정을 지울까요?`, () => {
+            Store.remove("event", e.id);
+            renderAll();
+          });
+        });
+        row.appendChild(del);
+      }
+
+      container.appendChild(row);
+    });
+  }
+
+  // ---------- 공지 렌더 ----------
+  function renderNotices() {
+    const saved = Store.list("notice").sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+    const list = saved.length ? saved : STARTER_NOTICES;
+    const container = document.getElementById("noticeList");
+    container.innerHTML = "";
+    if (!list.length) {
+      container.innerHTML = '<div class="empty-state">올라온 공지가 아직 없어요.</div>';
+      return;
+    }
+    list.forEach(n => {
+      const row = document.createElement("div");
+      row.className = "notice-row" + (n.done ? " done" : "");
+
+      const check = document.createElement("button");
+      check.type = "button";
+      check.className = "notice-check";
+      check.setAttribute("aria-label", n.done ? "완료 취소" : "완료 표시");
+      check.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-${n.done ? "check-circle" : "circle"}"></use></svg>`;
+      check.addEventListener("click", () => {
+        if (n.starter) {
+          Store.save("notice", uid(), { text: n.text, done: !n.done, createdAt: new Date().toISOString() });
+        } else {
+          Store.save("notice", n.id, { ...n, done: !n.done });
+        }
+        renderAll();
+      });
+
+      const txt = document.createElement("div");
+      txt.className = "notice-text";
+      txt.textContent = n.text;
+
+      row.append(check, txt);
+
+      if (!n.starter) {
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn-sm btn-ghost";
+        del.setAttribute("aria-label", "공지 삭제");
+        del.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>';
+        del.addEventListener("click", () => {
+          askConfirm("이 공지를 지울까요?", () => {
+            Store.remove("notice", n.id);
+            renderAll();
+          });
+        });
+        row.appendChild(del);
+      }
+
+      container.appendChild(row);
+    });
+  }
+
+  // ---------- 안부 쪽지 렌더 ----------
+  function renderNotes() {
+    const saved = Store.list("note").sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+    const list = saved.length ? saved : STARTER_NOTES;
+    const container = document.getElementById("noteList");
+    container.innerHTML = "";
+    list.forEach(n => {
+      const note = document.createElement("div");
+      const colorClass = n.color === "peach" ? "sticky-peach" : n.color === "mint" ? "sticky-mint" : "sticky-yellow";
+      note.className = "sticky-note " + colorClass;
+
+      const text = document.createElement("div");
+      text.className = "note-text";
+      text.textContent = n.text;
+
+      const foot = document.createElement("div");
+      foot.className = "note-foot";
+      const meta = document.createElement("span");
+      meta.textContent = `${n.author || "가족"} · ${(n.createdAt || "").slice(0, 10)}`;
+      foot.appendChild(meta);
+
+      if (!n.starter) {
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "note-del";
+        del.setAttribute("aria-label", "쪽지 삭제");
+        del.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>';
+        del.addEventListener("click", () => {
+          askConfirm("이 안부 쪽지를 지울까요?", () => {
+            Store.remove("note", n.id);
+            renderAll();
+          });
+        });
+        foot.appendChild(del);
+      }
+
+      note.append(text, foot);
+      container.appendChild(note);
+    });
+  }
+
+  // ---------- 앨범 렌더 ----------
+  function renderPhotos() {
+    const list = Store.list("photo").sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+    const container = document.getElementById("photoList");
+    container.innerHTML = "";
+    if (!list.length) {
+      container.innerHTML = '<div class="empty-state">아직 올라온 사진이 없어요.<br>위 <strong>사진 올리기</strong> 버튼으로 첫 사진을 걸어 보세요!</div>';
+      return;
+    }
+    list.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "polaroid";
+
+      const img = document.createElement("img");
+      img.src = p.dataUrl;
+      img.alt = p.caption || "가족 사진";
+
+      const cap = document.createElement("div");
+      cap.className = "polaroid-cap";
+      cap.textContent = p.caption || "소중한 순간";
+
+      const meta = document.createElement("div");
+      meta.className = "polaroid-meta";
+      meta.textContent = (p.createdAt || "").slice(0, 10);
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn-sm btn-ghost";
+      del.textContent = "삭제";
+      del.addEventListener("click", () => {
+        askConfirm("이 사진을 앨범에서 지울까요?", () => {
+          Store.remove("photo", p.id);
+          renderAll();
+        });
+      });
+
+      card.append(img, cap, meta, del);
+      container.appendChild(card);
+    });
+  }
+
+  function renderAll() {
+    renderSiteHeader();
+    renderMembers();
+    renderEvents();
+    renderNotices();
+    renderNotes();
+    renderPhotos();
+  }
+
+  // ---------- 문패 수정 폼 ----------
+  const siteForm = document.getElementById("siteForm");
+  document.getElementById("btnEditSite").addEventListener("click", () => {
+    document.getElementById("inputSiteTitle").value = Store.getMeta("title", CONFIG.site.title);
+    document.getElementById("inputSiteMotto").value = Store.getMeta("motto", CONFIG.site.motto);
+    siteForm.classList.toggle("hidden");
+  });
+  document.getElementById("btnCancelSite").addEventListener("click", () => siteForm.classList.add("hidden"));
+  siteForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const t = document.getElementById("inputSiteTitle").value.trim();
+    const m = document.getElementById("inputSiteMotto").value.trim();
+    if (t) Store.setMeta("title", t);
+    if (m) Store.setMeta("motto", m);
+    siteForm.classList.add("hidden");
+    renderSiteHeader();
+  });
+
+  // ---------- 가족 구성원 폼 ----------
+  const memberForm = document.getElementById("memberForm");
+  function openMemberForm(member) {
+    document.getElementById("memberEditId").value = member && !member.starter ? member.id : "";
+    document.getElementById("memberName").value = member ? member.name : "";
+    document.getElementById("memberRole").value = member ? (member.role || "") : "";
+    document.getElementById("memberBirthday").value = member ? (member.birthday || "") : "";
+    document.getElementById("memberBio").value = member ? (member.bio || "") : "";
+    memberForm.classList.remove("hidden");
+    memberForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  document.getElementById("btnAddMember").addEventListener("click", () => openMemberForm(null));
+  document.getElementById("btnCancelMember").addEventListener("click", () => memberForm.classList.add("hidden"));
+  memberForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const editId = document.getElementById("memberEditId").value || uid();
+    Store.save("member", editId, {
+      name: document.getElementById("memberName").value.trim(),
+      role: document.getElementById("memberRole").value.trim() || "가족",
+      birthday: document.getElementById("memberBirthday").value,
+      bio: document.getElementById("memberBio").value.trim(),
+      order: Date.now()
+    });
+    memberForm.reset();
+    memberForm.classList.add("hidden");
+    renderAll();
+  });
+
+  // ---------- 기념일 폼 ----------
+  const eventForm = document.getElementById("eventForm");
+  document.getElementById("btnAddEvent").addEventListener("click", () => eventForm.classList.toggle("hidden"));
+  document.getElementById("btnCancelEvent").addEventListener("click", () => eventForm.classList.add("hidden"));
+  eventForm.addEventListener("submit", e => {
+    e.preventDefault();
+    Store.save("event", uid(), {
+      title: document.getElementById("eventTitle").value.trim(),
+      date: document.getElementById("eventDate").value,
+      repeat: document.getElementById("eventRepeat").value
+    });
+    eventForm.reset();
+    eventForm.classList.add("hidden");
+    renderAll();
+  });
+
+  // ---------- 공지 폼 ----------
+  const noticeForm = document.getElementById("noticeForm");
+  document.getElementById("btnAddNotice").addEventListener("click", () => noticeForm.classList.toggle("hidden"));
+  document.getElementById("btnCancelNotice").addEventListener("click", () => noticeForm.classList.add("hidden"));
+  noticeForm.addEventListener("submit", e => {
+    e.preventDefault();
+    Store.save("notice", uid(), {
+      text: document.getElementById("noticeText").value.trim(),
+      done: false,
+      createdAt: new Date().toISOString()
+    });
+    noticeForm.reset();
+    noticeForm.classList.add("hidden");
+    renderAll();
+  });
+
+  // ---------- 안부 쪽지 폼 ----------
+  const noteForm = document.getElementById("noteForm");
+  document.getElementById("btnAddNote").addEventListener("click", () => noteForm.classList.toggle("hidden"));
+  document.getElementById("btnCancelNote").addEventListener("click", () => noteForm.classList.add("hidden"));
+  noteForm.addEventListener("submit", e => {
+    e.preventDefault();
+    Store.save("note", uid(), {
+      author: document.getElementById("noteAuthor").value.trim() || "가족",
+      color: document.getElementById("noteColor").value,
+      text: document.getElementById("noteText").value.trim(),
+      createdAt: new Date().toISOString()
+    });
+    noteForm.reset();
+    noteForm.classList.add("hidden");
+    renderAll();
+  });
+
+  // ---------- 사진 업로드 (줄여서 저장) ----------
+  const photoForm = document.getElementById("photoForm");
+  const photoFile = document.getElementById("photoFile");
+  const photoPreview = document.getElementById("photoPreview");
+  let pendingDataUrl = "";
+
+  document.getElementById("btnAddPhoto").addEventListener("click", () => {
+    photoForm.classList.toggle("hidden");
+  });
+  document.getElementById("btnCancelPhoto").addEventListener("click", () => {
+    photoForm.reset();
+    photoPreview.classList.add("hidden");
+    pendingDataUrl = "";
+    photoForm.classList.add("hidden");
+  });
+
+  photoFile.addEventListener("change", () => {
+    const file = photoFile.files && photoFile.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = Number(CONFIG.storage.photoMaxWidth) || 720;
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        pendingDataUrl = canvas.toDataURL("image/jpeg", Number(CONFIG.storage.photoQuality) || 0.72);
+        photoPreview.src = pendingDataUrl;
+        photoPreview.classList.remove("hidden");
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  photoForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!pendingDataUrl) return;
+    try {
+      Store.save("photo", uid(), {
+        dataUrl: pendingDataUrl,
+        caption: document.getElementById("photoCaption").value.trim(),
+        createdAt: new Date().toISOString()
+      });
+    } catch {
+      askConfirm("저장 공간이 가득 찼어요. 오래된 사진을 하나 지운 뒤 다시 올려 보세요.", () => {});
+      return;
+    }
+    photoForm.reset();
+    photoPreview.classList.add("hidden");
+    pendingDataUrl = "";
+    photoForm.classList.add("hidden");
+    renderAll();
+  });
+
+  // ---------- 구역 탭 전환 ----------
+  const tabs = document.querySelectorAll(".wall-tab");
+  const sections = document.querySelectorAll("[data-section]");
+  const pair = document.querySelector("[data-section-pair]");
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const target = tab.dataset.tab;
+      stateSet("fam_tab", target);
+      applyTab(target);
+    });
+  });
+
+  function applyTab(target) {
+    sections.forEach(sec => {
+      const show = target === "all" || sec.dataset.section === target;
+      sec.classList.toggle("hidden", !show);
+    });
+    if (pair) {
+      const anyVisible = Array.from(pair.querySelectorAll("[data-section]")).some(s => !s.classList.contains("hidden"));
+      pair.classList.toggle("hidden", !anyVisible);
+    }
+  }
+
+  const savedTab = stateGet("fam_tab") || CONFIG.site.defaultTab || "all";
+  if (savedTab && savedTab !== "all") {
+    tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === savedTab));
+    applyTab(savedTab);
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
